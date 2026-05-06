@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #020817;
+  overflow-x: hidden;
+}
+
+/* ── Glassmorphism panel ── */
+.glass-panel {
+  background: rgba(6, 13, 31, 0.75);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+}
+
+.glass-panel-red {
+  background: rgba(30, 4, 10, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 45, 85, 0.3);
+}
+
+.glass-panel-amber {
+  background: rgba(20, 12, 0, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+/* ── Neon text ── */
+.neon-text-blue  { text-shadow: 0 0 10px rgba(0,212,255,0.8),  0 0 30px rgba(0,212,255,0.4); }
+.neon-text-red   { text-shadow: 0 0 10px rgba(255,45,85,0.9),  0 0 30px rgba(255,45,85,0.5); }
+.neon-text-green { text-shadow: 0 0 10px rgba(0,255,136,0.8),  0 0 30px rgba(0,255,136,0.4); }
+.neon-text-amber { text-shadow: 0 0 10px rgba(255,184,0,0.8),  0 0 30px rgba(255,184,0,0.4); }
+
+/* ── Cyber grid background ── */
+.cyber-grid {
+  background-image: linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Scan line overlay ── */
+.scanline::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 255, 0.015) 2px,
+    rgba(0, 212, 255, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Radar sweep ── */
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 255, 136, 0.15) 30deg,
+    rgba(0, 255, 136, 0.4) 60deg,
+    transparent 60deg
+  );
+  animation: radar 4s linear infinite;
+}
+
+/* ── Waveform bars ── */
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  animation: waveform 1.2s ease-in-out infinite alternate;
+}
+.wave-bar:nth-child(2)  { animation-delay: 0.1s; }
+.wave-bar:nth-child(3)  { animation-delay: 0.2s; }
+.wave-bar:nth-child(4)  { animation-delay: 0.3s; }
+.wave-bar:nth-child(5)  { animation-delay: 0.4s; }
+.wave-bar:nth-child(6)  { animation-delay: 0.5s; }
+.wave-bar:nth-child(7)  { animation-delay: 0.6s; }
+.wave-bar:nth-child(8)  { animation-delay: 0.7s; }
+.wave-bar:nth-child(9)  { animation-delay: 0.8s; }
+.wave-bar:nth-child(10) { animation-delay: 0.9s; }
+
+/* ── Leaflet dark override ── */
+.leaflet-container {
+  background: #020817 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.leaflet-tile { filter: brightness(0.55) saturate(0.4) hue-rotate(180deg) invert(0.05); }
+.leaflet-control-attribution { background: rgba(2,8,23,0.8) !important; color: #334155 !important; font-size: 9px !important; }
+.leaflet-control-zoom a { background: rgba(6,13,31,0.9) !important; color: #00d4ff !important; border-color: rgba(0,212,255,0.2) !important; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #020817; }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 2px; }
+
+::selection { background: rgba(0,212,255,0.25); }
+
+/* ── Button base ── */
+.btn-cyber {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.btn-cyber::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-cyber:hover::before { opacity: 1; }
